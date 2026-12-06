@@ -1,7 +1,7 @@
 === Sitekit ===
 Contributors: webvitaly
 Donate link: http://web-profile.net/donate/
-Tags: widget, widgets, search, archive, archives, category, categories, pages, shortcode, shortcodes, bloginfo, iframe
+Tags: widget, shortcode, iframe, archives, categories
 Requires at least: 4.0
 Tested up to: 7.1.5
 Stable tag: 2.1
