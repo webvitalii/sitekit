@@ -29,10 +29,11 @@ function sitekit_shortcode_menu( $atts ) {
     $safe_atts = array();
     
     // Sanitize text fields
-    $text_fields = array('menu', 'fallback_cb', 'walker');
-    foreach ($text_fields as $field) {
-        $safe_atts[$field] = isset($atts[$field]) ? sanitize_text_field($atts[$field]) : '';
-    }
+    $safe_atts['menu'] = isset($atts['menu']) ? sanitize_text_field($atts['menu']) : '';
+
+    // Callbacks and walker must never come from shortcode attributes (arbitrary function call)
+    $safe_atts['fallback_cb'] = 'wp_page_menu';
+    $safe_atts['walker'] = '';
     
     // Sanitize HTML attributes that will appear as tag attributes
     $html_attr_fields = array('container', 'container_class', 'container_id', 'menu_class', 'menu_id', 'before', 'after', 'link_before', 'link_after', 'items_wrap');
