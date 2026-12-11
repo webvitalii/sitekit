@@ -4,7 +4,7 @@ Donate link: http://web-profile.net/donate/
 Tags: widget, shortcode, iframe, archives, categories
 Requires at least: 4.0
 Tested up to: 7.1.5
-Stable tag: 2.1
+Stable tag: 2.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -42,7 +42,7 @@ Widgets: search, archives and categories. Shortcodes: archives, bloginfo, iframe
 == Other Notes ==
 
 = Parameters for [sitekit_posts]: =
-* **post_type** - show posts associated with certain type: `[sitekit_posts post_type="page"]`; by default posts are shown: `[sitekit_posts post_type="post"]`; Possible params: post | page | revision | attachment | nav_menu_item | any | your_custom_post_type
+* **post_type** - show posts associated with certain type: `[sitekit_posts post_type="page"]`; by default posts are shown: `[sitekit_posts post_type="post"]`; Possible params: post | page | any | your_public_custom_post_type. Only public post types are allowed and only published posts are shown.
 * **orderby** - the column to use for ordering posts list: `[sitekit_posts orderby="id"]`; by default list is sorted by date: `[sitekit_posts orderby="date"]`; Possible params: modified | title | name | ID | rand
 * **order** - how to sort posts list: `[sitekit_posts order="DESC"]`; by default list is sorted by ascending order (A-Z): `[sitekit_posts order="ASC"]`;
 * **posts_per_page** - how many posts to show in the list: `[sitekit_posts posts_per_page="50"]`; by default: `[sitekit_posts posts_per_page="100"]`;
@@ -123,6 +123,9 @@ The `[sitekit_menu]` shortcode allows you to display a custom menu. It supports 
 
 
 == Changelog ==
+
+= 2.2 =
+* Security fix: [sitekit_posts] shortcode no longer accepts the "post_status" param and "post_type" is limited to public post types. Only published posts are listed. This fixes disclosure of titles of private, draft, pending and scheduled posts and of non-public post types.
 
 = 2.1 =
 * Security fix: [sitekit_menu] shortcode no longer accepts the "fallback_cb" and "walker" params. The fallback is always "wp_page_menu". This fixes a privilege escalation vulnerability (arbitrary function call via "fallback_cb").

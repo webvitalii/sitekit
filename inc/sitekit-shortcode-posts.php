@@ -22,6 +22,18 @@ function sitekit_shortcode_posts( $atts ) {
 		'orderby' => 'date' // modified | title | name | ID | rand
 	);
 	$atts_obj = shortcode_atts( $defaults, $atts );
+
+	// Security hardening: post_status is not accepted from the shortcode,
+	// only published content is listed (WP_Query does not check read
+	// permissions for explicitly requested statuses).
+	$atts_obj['post_status'] = 'publish';
+	// Restrict post_type to public post types; "any" means all public post types.
+	$allowed_post_types = array_values( get_post_types( array( 'public' => true ) ) );
+	if ( 'any' === $atts_obj['post_type'] ) {
+		$atts_obj['post_type'] = $allowed_post_types;
+	} elseif ( ! in_array( $atts_obj['post_type'], $allowed_post_types, true ) ) {
+		$atts_obj['post_type'] = 'post';
+	}
 	
 	$custom_query = new WP_Query( $atts_obj );
 	
